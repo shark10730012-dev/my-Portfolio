@@ -1,0 +1,133 @@
+/* JS:NAV-START */
+const navWrap = document.querySelector("[data-nav]");
+const navToggle = document.querySelector("[data-nav-toggle]");
+const navLinks = document.querySelector("[data-nav-links]");
+
+navToggle.addEventListener("click", () => {
+  const isOpen = navLinks.classList.toggle("is-open");
+  navToggle.classList.toggle("is-open", isOpen);
+  navToggle.setAttribute("aria-expanded", String(isOpen));
+  navToggle.setAttribute("aria-label", isOpen ? "關閉導覽選單" : "開啟導覽選單");
+  document.body.classList.toggle("menu-open", isOpen);
+});
+
+navLinks.querySelectorAll("a").forEach((link) => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("is-open");
+    navToggle.classList.remove("is-open");
+    navToggle.setAttribute("aria-expanded", "false");
+    navToggle.setAttribute("aria-label", "開啟導覽選單");
+    document.body.classList.remove("menu-open");
+  });
+});
+/* JS:NAV-END */
+
+/* JS:HERO-START */
+document.querySelectorAll("[data-smooth-scroll]").forEach((link) => {
+  link.addEventListener("click", (event) => {
+    event.preventDefault();
+    document.querySelector(link.getAttribute("href")).scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  });
+});
+/* JS:HERO-END */
+
+/* JS:SCROLL-START */
+const backToTop = document.querySelector("[data-back-to-top]");
+
+window.addEventListener("scroll", () => {
+  navWrap.classList.toggle("is-scrolled", window.scrollY > 24);
+  backToTop.classList.toggle("is-visible", window.scrollY > 600);
+}, { passive: true });
+
+backToTop.addEventListener("click", () => {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+/* JS:SCROLL-END */
+
+/* JS:PROJECTS-START */
+const filterButtons = document.querySelectorAll("[data-filter]");
+const projectCards = document.querySelectorAll("[data-category]");
+
+filterButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    const filter = button.dataset.filter;
+
+    filterButtons.forEach((item) => item.classList.remove("is-active"));
+    button.classList.add("is-active");
+
+    projectCards.forEach((card) => {
+      const shouldShow = filter === "all" || card.dataset.category === filter;
+      card.classList.toggle("is-hidden", !shouldShow);
+    });
+  });
+});
+/* JS:PROJECTS-END */
+
+/* JS:FORM-START */
+const contactForm = document.querySelector("[data-contact-form]");
+const formStatus = document.querySelector("[data-form-status]");
+
+const validateField = (field) => {
+  const error = document.querySelector(`[data-error-for="${field.name}"]`);
+  let message = "";
+
+  if (field.validity.valueMissing) {
+    message = "此欄位為必填";
+  } else if (field.type === "email" && field.validity.typeMismatch) {
+    message = "請輸入有效的 Email 格式";
+  }
+
+  field.classList.toggle("is-invalid", Boolean(message));
+  field.setAttribute("aria-invalid", String(Boolean(message)));
+  if (error) {
+    error.textContent = message;
+  }
+  return !message;
+};
+
+contactForm.querySelectorAll("input[required], select[required], textarea[required]").forEach((field) => {
+  field.addEventListener("blur", () => validateField(field));
+  field.addEventListener("input", () => {
+    if (field.classList.contains("is-invalid")) {
+      validateField(field);
+    }
+  });
+});
+
+contactForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const requiredFields = contactForm.querySelectorAll("input[required], select[required], textarea[required]");
+  const isValid = Array.from(requiredFields).map(validateField).every(Boolean);
+
+  if (!isValid) {
+    formStatus.textContent = "請確認紅色提示欄位後再送出。";
+    return;
+  }
+
+  const formData = new FormData(contactForm);
+  const emailBody = [
+    `姓名：${formData.get("name")}`,
+    `Email：${formData.get("email")}`,
+    `需求類型：${formData.get("type")}`,
+    `預算範圍：${formData.get("budget")}`,
+    `專案說明：${formData.get("message")}`,
+    `希望開始時間：${formData.get("start") || "未填寫"}`
+  ].join("\n");
+  const mailto = `mailto:shark10730012@gmail.com?subject=${encodeURIComponent("SHARKTT 作品集合作需求")}&body=${encodeURIComponent(emailBody)}`;
+  const mailLink = document.createElement("a");
+
+  formStatus.textContent = "表單驗證完成，請點擊開啟郵件草稿，並在郵件程式中確認寄送：";
+  mailLink.href = mailto;
+  mailLink.className = "footer-link";
+  mailLink.textContent = "開啟郵件草稿";
+  formStatus.append(" ", mailLink);
+  contactForm.reset();
+});
+/* JS:FORM-END */
+
+/* JS:FOOTER-START */
+document.querySelector("[data-year]").textContent = new Date().getFullYear();
+/* JS:FOOTER-END */
