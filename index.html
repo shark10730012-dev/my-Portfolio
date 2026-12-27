@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- SECTION:NAV-START -->
+  <!-- SECTION:NAV-START -->0
   <header class="nav-wrap" data-nav>
     <nav class="nav container" aria-label="主要導覽">
       <a class="brand" href="#hero" aria-label="回到首頁">
@@ -24,11 +24,11 @@
       </button>
 
       <div class="nav-links" data-nav-links>
-        <a class="nav-link" href="#about">About</a>
-        <a class="nav-link" href="#skills">Skills</a>
-        <a class="nav-link" href="#projects">Projects</a>
-        <a class="nav-link" href="#contact">Contact</a>
-      </div>
+  <a class="nav-link" href="#about">認識我</a>
+  <a class="nav-link" href="#skills">技能</a>
+  <a class="nav-link" href="#projects">作品集</a>
+  <a class="nav-link" href="#contact">聯絡資訊</a>
+</div>
     </nav>
   </header>
   <!-- SECTION:NAV-END -->
@@ -54,15 +54,22 @@
         </div>
 <div class="hero-art" aria-label="SHARKTT 創作插畫">
 
-  <!-- 花卉圖片與白色外框 -->
-  <div class="hero-art-card">
-    <img src="./images/flower.webp"
-         alt="SHARKTT 花與異象插畫"
-         style="width: 100%; height: 100%; object-fit: cover; display: block;">
-  </div>
+ <!-- 花卉圖片與白色外框 -->
+<div class="hero-art-card">
+  <img id="heroImage"
+       src="./images/flower.webp"
+       alt="SHARKTT 花與異象插畫">
+</div>
 
-  <!-- 右下角圓形貼紙 -->
-  <div class="hero-badge">KEEP<br>CREATING</div>
+<!-- 右下角圓形貼紙切換按鈕 -->
+<button class="hero-badge"
+        id="changeImageBtn"
+        type="button"
+        aria-label="切換下一張作品">
+  KEEP<br>CREATING
+</button>
+
+</div>
 
 </div>
     </section>

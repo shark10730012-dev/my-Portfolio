@@ -186,22 +186,85 @@ select,
   font-size: 1.05rem;
 }
 
+/* ==========================
+   頁首導覽列
+========================== */
+
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 20px;
 }
 
+/* 導覽按鈕基本樣式 */
 .nav-link {
-  color: var(--ink);
+  position: relative;
+  display: inline-block;
+
+  /* 文字設定 */
+  color: var(--navy);
   font-size: 0.92rem;
   font-weight: 750;
   text-decoration: none;
+  text-align: center;
+
+  /* 按鈕外觀 */
+  padding: 10px 20px;
+  border: 2px solid var(--navy);
+  border-radius: 12px;
+  background-color: transparent;
+
+  /* 按鈕陰影 */
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.12);
+
+  /* 限制背景動畫範圍 */
+  overflow: hidden;
+  isolation: isolate;
+
+  /* 平滑過渡效果 */
+  transition:
+    transform 0.35s ease,
+    color 0.35s ease,
+    box-shadow 0.35s ease;
 }
 
+/* 背景由左往右的動畫 */
+.nav-link::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--navy);
+  z-index: -1;
+
+  /* 預設隱藏在左側 */
+  transform: translateX(-100%);
+
+  /* 平滑移動動畫 */
+  transition: transform 0.35s ease-in-out;
+}
+
+/* 滑鼠移入及鍵盤選取效果 */
 .nav-link:hover,
 .nav-link:focus-visible {
-  color: #4c91a1;
+  color: var(--white);
+
+  /* 向上浮起並放大 */
+  transform: translateY(-3px) scale(1.1);
+
+  /* 加深陰影 */
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+}
+
+/* 滑鼠移入時背景由左往右填滿 */
+.nav-link:hover::before,
+.nav-link:focus-visible::before {
+  transform: translateX(0);
+}
+
+/* 滑鼠點擊時的下壓效果 */
+.nav-link:active {
+  transform: scale(0.96);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
 }
 
 .nav-toggle {
@@ -340,6 +403,7 @@ select,
   box-shadow: var(--shadow);
 }
 
+/* 首頁作品圖片 */
 .hero-art-card img {
   width: 100%;
   height: 100%;
@@ -349,8 +413,19 @@ select,
   margin: 0;
   padding: 0;
   border: none;
+
+  /* 圖片切換動畫 */
+  transition: opacity 0.4s ease-in-out,
+              transform 0.4s ease-in-out;
 }
 
+/* 圖片淡出及縮小效果 */
+.hero-art-card img.fade-out {
+  opacity: 0;
+  transform: scale(0.95);
+}
+
+/* 右下角圓形貼紙按鈕 */
 .hero-badge {
   position: absolute;
   right: -6px;
@@ -369,6 +444,29 @@ select,
   line-height: 1.25;
   text-align: center;
   transform: rotate(8deg);
+
+  /* 新增按鈕設定 */
+  appearance: none;
+  padding: 0;
+  z-index: 2;
+
+  /* 平滑過渡動畫 */
+  transition: transform 0.35s ease,
+              box-shadow 0.35s ease,
+              background-color 0.35s ease;
+}
+
+/* 滑鼠移入圓形貼紙 */
+.hero-badge:hover {
+  transform: rotate(-8deg) scale(1.15);
+  background-color: #68a4d2;
+  box-shadow: 0 10px 25px rgba(35, 74, 102, 0.3);
+}
+
+/* 滑鼠按下圓形貼紙 */
+.hero-badge:active {
+  transform: rotate(0deg) scale(0.95);
+  box-shadow: 0 3px 8px rgba(35, 74, 102, 0.2);
 }
 /* CSS:HERO-END */
 
@@ -812,10 +910,22 @@ textarea.form-control {
     transform: translateY(0);
   }
 
+   /* 手機版導覽按鈕 */
   .nav-link {
     display: block;
     padding: 12px;
-    border-radius: 10px;
+    border-radius: 12px;
+    text-align: center;
+  }
+
+  /* 手機版降低放大幅度，避免超出選單 */
+  .nav-link:hover,
+  .nav-link:focus-visible {
+    transform: scale(1.03);
+  }
+
+  .nav-link:active {
+    transform: scale(0.97);
   }
 
   .nav-toggle.is-open .nav-toggle-line:nth-child(1) {

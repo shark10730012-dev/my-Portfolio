@@ -172,3 +172,80 @@ contactForm.addEventListener("submit", (event) => {
 /* JS:FOOTER-START */
 document.querySelector("[data-year]").textContent = new Date().getFullYear();
 /* JS:FOOTER-END */
+/* ==============================
+   首頁圓形貼紙切換圖片
+============================== */
+
+(() => {
+
+  // 圖片清單（在這裡修改圖片名稱）
+  const images = [
+    "./images/flower.webp",
+    "./images/flower.webp-02.jpg",
+    "./images/flower.webp-03.jpg",
+    "./images/flower.webp-04.jpg",
+    "./images/flower.webp-05.jpg",
+    "./images/flower.webp-06.jpg",
+    "./images/flower.webp-07.jpg",
+    "./images/flower.webp-08.jpg",
+  ];
+
+  // 取得圖片和按鈕
+  const image = document.getElementById("heroImage");
+  const button = document.getElementById("changeImageBtn");
+
+  if (!image || !button) return;
+
+  // 目前圖片位置
+  let index = 0;
+
+  // 防止重複點擊
+  let isChanging = false;
+
+  // 點擊圓形貼紙
+  button.addEventListener("click", () => {
+
+    if (isChanging) return;
+
+    isChanging = true;
+
+    // 切換到下一張，最後一張則回到第一張
+    const nextIndex = (index + 1) % images.length;
+
+    // 預先載入圖片
+    const nextImage = new Image();
+
+    nextImage.onload = () => {
+
+      // 圖片淡出
+      image.classList.add("fade-out");
+
+      setTimeout(() => {
+
+        // 更換圖片
+        index = nextIndex;
+        image.src = images[index];
+        image.alt = `SHARKTT 插畫作品 ${index + 1}`;
+
+        // 圖片淡入
+        image.classList.remove("fade-out");
+
+        setTimeout(() => {
+          isChanging = false;
+        }, 400);
+
+      }, 400);
+
+    };
+
+    // 圖片載入失敗
+    nextImage.onerror = () => {
+      console.error("找不到圖片：", images[nextIndex]);
+      isChanging = false;
+    };
+
+    nextImage.src = images[nextIndex];
+
+  });
+
+})();
