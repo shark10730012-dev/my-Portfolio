@@ -47,6 +47,47 @@ backToTop.addEventListener("click", () => {
 });
 /* JS:SCROLL-END */
 
+/* JS:PAW-CURSOR-START */
+const finePointer = window.matchMedia("(pointer: fine)").matches;
+
+if (finePointer) {
+  let lastTrailTime = 0;
+  let previousX = 0;
+  let previousY = 0;
+  let trailCount = 0;
+
+  window.addEventListener("mousemove", (event) => {
+    const now = Date.now();
+    const distance = Math.hypot(event.clientX - previousX, event.clientY - previousY);
+
+    if (now - lastTrailTime < 140 || distance < 42) {
+      return;
+    }
+
+    lastTrailTime = now;
+    previousX = event.clientX;
+    previousY = event.clientY;
+
+    if (trailCount >= 10) {
+      return;
+    }
+
+    const paw = document.createElement("span");
+    paw.className = "paw-trail";
+    paw.style.left = `${event.clientX}px`;
+    paw.style.top = `${event.clientY}px`;
+    paw.style.setProperty("--paw-angle", `${event.movementX >= 0 ? 12 : -12}deg`);
+    document.body.append(paw);
+    trailCount += 1;
+
+    paw.addEventListener("animationend", () => {
+      paw.remove();
+      trailCount -= 1;
+    });
+  }, { passive: true });
+}
+/* JS:PAW-CURSOR-END */
+
 /* JS:PROJECTS-START */
 const filterButtons = document.querySelectorAll("[data-filter]");
 const projectCards = document.querySelectorAll("[data-category]");

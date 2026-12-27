@@ -20,6 +20,12 @@
   box-sizing: border-box;
 }
 
+html,
+body,
+body * {
+  font-family: "源泉圓體", "GenSenRounded TW", "源泉圆体", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -28,8 +34,8 @@ body {
   margin: 0;
   color: var(--ink);
   background: var(--paper);
-  font-family: "源泉圓體", "GenSenRounded TW", "源泉圆体", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
   line-height: 1.7;
+  cursor: url("./images/paw-cursor.png") 16 16, auto;
 }
 
 body.menu-open {
@@ -52,6 +58,38 @@ select {
 button,
 a {
   -webkit-tap-highlight-color: transparent;
+}
+
+a,
+button,
+input,
+textarea,
+select,
+[role="button"] {
+  cursor: url("./images/paw-cursor.png") 50 50, pointer;
+}
+
+.paw-trail {
+  position: fixed;
+  z-index: 100;
+  width: 45px;
+  height: 100px;
+  pointer-events: none;
+  background: url("./images/paw-cursor.png") center / contain no-repeat;
+  opacity: 0.72;
+  transform: translate(-50%, -50%) rotate(var(--paw-angle, 0deg)) scale(0.9);
+  animation: paw-fade 700ms ease-out forwards;
+  filter: drop-shadow(0 3px 3px rgba(116, 180, 204, 0.18));
+}
+
+@keyframes paw-fade {
+  0% {
+    opacity: 0.72;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(var(--paw-angle, 0deg)) scale(0.55);
+  }
 }
 
 .container {
