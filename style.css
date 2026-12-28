@@ -388,18 +388,28 @@ select,
   box-shadow: 0 16px 32px rgba(35, 74, 102, 0.24);
 }
 
+/* 首頁作品展示區 */
 .hero-art {
   position: relative;
-  min-height: 430px;
+  min-height: 500px;
 }
 
+/* 白色倒圓角外框 */
 .hero-art-card {
   position: absolute;
-  inset: 20px 18px 18px 30px;
+  inset: 5px;
   overflow: hidden;
-  border: 12px solid rgba(255, 255, 255, 0.86);
-  border-radius: 46% 46% 32px 32px;
-  background: linear-gradient(160deg, #d9f1f5 0%, #b9e1e8 100%);
+
+  /* 白框粗細 */
+  border: 12px solid #ffffff;
+
+  /* 四角倒圓角 */
+  border-radius: 30px;
+
+  /* 白色背景 */
+  background: #ffffff;
+
+  /* 外框陰影 */
   box-shadow: var(--shadow);
 }
 
@@ -408,10 +418,13 @@ select,
   width: 100%;
   height: 100%;
   display: block;
-  object-fit: cover;
+
+  /* 完整顯示圖片 */
+  object-fit: contain;
   object-position: center;
+
   margin: 0;
-  padding: 0;
+  padding: 8px;
   border: none;
 
   /* 圖片切換動畫 */
@@ -429,19 +442,19 @@ select,
 .hero-badge {
   position: absolute;
   right: -6px;
-  bottom: 32px;
+  bottom: -10px;
   display: grid;
   width: 112px;
   height: 112px;
   place-items: center;
   border: 8px solid rgba(255, 255, 255, 0.85);
   border-radius: 50%;
-  background: var(--coral);
+  background: #a7d1c5;
   box-shadow: var(--shadow);
   color: var(--white);
-  font-size: 0.78rem;
-  font-weight: 900;
-  line-height: 1.25;
+  font-size: 1.10rem; /* 放大文字 */
+font-weight: 900;  /* 保持粗體 */
+line-height: 1.2;  /* 文字行距 */
   text-align: center;
   transform: rotate(8deg);
 
@@ -954,13 +967,23 @@ textarea.form-control {
   }
 
   .hero-art {
-    min-height: 330px;
-  }
+  min-height: 380px;
+}
 
-  .hero-art-card {
-    right: 46px;
-    left: 46px;
-  }
+.hero-art-card {
+  inset: 5px;
+  border-radius: 30px;
+  border-width: 8px;
+}
+
+.hero-badge {
+  width: 85px;
+  height: 85px;
+  right: 0;
+  bottom: 0;
+  font-size: 0.85rem;
+  border-width: 6px;
+}
 
   .skills-grid,
   .projects-grid {

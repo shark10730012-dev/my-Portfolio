@@ -180,14 +180,13 @@ document.querySelector("[data-year]").textContent = new Date().getFullYear();
 
   // 圖片清單（在這裡修改圖片名稱）
   const images = [
-    "./images/flower.webp",
-    "./images/flower.webp-02.jpg",
-    "./images/flower.webp-03.jpg",
-    "./images/flower.webp-04.jpg",
-    "./images/flower.webp-05.jpg",
-    "./images/flower.webp-06.jpg",
-    "./images/flower.webp-07.jpg",
-    "./images/flower.webp-08.jpg",
+    "./Graffiti/Graffiti-05.jpg",
+    "./Graffiti/Graffiti-01.jpg",
+    "./Graffiti/Graffiti-02.jpg",
+    "./Graffiti/Graffiti-03.jpg",
+    "./Graffiti/Graffiti-04.jpg",
+    
+  
   ];
 
   // 取得圖片和按鈕
